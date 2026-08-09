@@ -1,0 +1,8 @@
+env/
+mlruns/
+model_v1/
+model_v2/
+services/__pycache__
+infrastructure/minio/__pycache__
+infrastructure/rabbitmq/__pycache__
+mlflow.db
