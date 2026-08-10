@@ -75,9 +75,6 @@ result       │
 | MySQL     | Persistent prediction results    |
 | MLflow    | Model performance tracking       |
 
-### API Contracts
-nothing
-
 ### Load Testing
 Test conditions:
 - **Ramp-up:** 5 users/second
