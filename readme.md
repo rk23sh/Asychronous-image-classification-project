@@ -119,6 +119,7 @@ Test conditions:
 | 1000 | 1873 | 75 | 140 | 0 |
 
 #### Java Spring Boot Orchestrator — Resource Utilization
+
 | Concurrent Users | CPU Usage (%) | RAM Usage (MB) |
 | ---------------: | ------------: | -------------: |
 |               10 |           7.5 |            294 |
@@ -133,6 +134,24 @@ Test conditions:
 |              300 |            33 |            370 |
 |              500 |            40 |            380 |
 |             1000 |            60 |            412 |
+
+#### Python Inference Microservice — Resource Utilization
+
+| Concurrent Users | CPU Usage (%) | RAM Usage (MB) |
+| ---------------: | ------------: | -------------: |
+|               10 |           2.2 |           43.8 |
+|               20 |           2.7 |             50 |
+|               40 |           3.3 |             50 |
+|               60 |           4.5 |             50 |
+|               80 |             6 |             52 |
+|              100 |           7.2 |             59 |
+|              120 |           8.8 |             61 |
+|              150 |            10 |             64 |
+|              200 |            13 |             76 |
+|              300 |            18 |             89 |
+|              500 |            26 |            120 |
+|             1000 |            50 |            144 |
+
 
 The system was load-tested using Locust with up to 1,000 concurrent users
 on an Apple M4 machine with 16 GB RAM.
