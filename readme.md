@@ -79,16 +79,12 @@ result       │
 nothing
 
 ### Load Testing
-The system was load-tested using Locust with up to 1,000 concurrent users
-on an Apple M4 machine with 16 GB RAM.
+Test conditions:
+- **Ramp-up:** 5 users/second
+- **Run time:** 2 minutes, excluding ramp-up
+- **Machine:** Apple M4 Silicon, 16 GB RAM
 
-- /images endpoint: Consistent 30–33 RPS beyond 60 concurrent users
-- /results endpoint: 75 ms p95 and 140 ms p99 at 1000 users
-- Request failure rate: 0%
-- RabbitMQ unacknowledged messages increased with concurrency
-- CPU and memory utilization increased with increasing load
-
-### `/images` Endpoint
+#### `/images` Endpoint
 
 | Concurrent Users | RPS | p95 (ms) | p99 (ms) | Failure Rate (%) |
 |---:|---:|---:|---:|---:|
@@ -96,7 +92,7 @@ on an Apple M4 machine with 16 GB RAM.
 | 20 | 10 | 24 | 28 | 0 |
 | 40 | 20 | 16 | 24 | 0 |
 | 60 | 30 | 14 | 23 | 0 |
-| 80 | 35 | 15 | 36 | 0 |
+| 80 | 35 | 14 | 36 | 0 |
 | 100 | 32 | 15 | 35 | 0 |
 | 120 | 33 | 16 | 30 | 0 |
 | 150 | 31 | 19 | 33 | 0 |
@@ -105,7 +101,14 @@ on an Apple M4 machine with 16 GB RAM.
 | 500 | 30 | 83 | 120 | 0 |
 | 1000 | 30 | 110 | 140 | 0 |
 
+The system was load-tested using Locust with up to 1,000 concurrent users
+on an Apple M4 machine with 16 GB RAM.
 
+- /images endpoint: Consistent 30–33 RPS beyond 60 concurrent users
+- /results endpoint: 75 ms p95 and 140 ms p99 at 1000 users
+- Request failure rate: 0%
+- RabbitMQ unacknowledged messages increased with concurrency
+- CPU and memory utilization increased with increasing load
 
 
 
