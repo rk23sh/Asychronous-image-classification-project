@@ -154,8 +154,7 @@ Test conditions:
 
 **Note:** CPU usage is reported per core (100% ≈ one fully utilized CPU core). The test machine has 10 CPU cores, providing up to ~1000% aggregate CPU capacity.
 
-The system was load-tested using Locust with up to 1,000 concurrent users
-on an Apple M4 machine with 16 GB RAM.
+#### Testing Results
 
 - /images endpoint: Consistent 30–33 RPS beyond 60 concurrent users
 - /results endpoint: 75 ms p95 and 140 ms p99 at 1000 users
