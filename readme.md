@@ -1,0 +1,111 @@
+# Asynchronous Image Classification Backend
+
+An asynchronous image-classification backend that accepts uploaded images, processes them through a deep-learning model, and returns the classification result to the user. The system separates image submission from result retrieval, allowing users to submit images without waiting for inference to complete.
+
+### Architecture
+<img width="943" height="550" alt="image" src="https://github.com/user-attachments/assets/a8872e6e-3373-4a25-85a5-7ba7b2840d25" />
+The Spring Boot orchestrator handles image submission and result polling, while the Python inference service processes classification jobs asynchronously. RabbitMQ decouples the two services, while Redis, MinIO, and MySQL handle job state, image storage, and persistent results, respectively.
+
+### Technologies
+- Java, Spring Boot, and Spring Data JPA
+- Python
+- RabbitMQ
+- Redis
+- MySQL
+- MinIO
+- MLflow
+- Locust
+
+### Request Flow
+#### Image submission
+```text
+   POST /images
+        │
+        ▼
+ Generate job ID
+        │
+        ▼
+Store job state in Redis
+        │
+        ▼
+ Store image in MinIO
+        │
+        ▼
+Publish inference request
+     to RabbitMQ
+        │
+        ▼
+ Return job ID to client
+```
+#### Result Polling
+
+```text
+GET /results/{jobId}
+        │
+        ▼
+   Check Redis
+        │
+        ▼
+Result available?
+        │
+   ┌─────────┐
+  Yes        No
+   │         │
+   ▼         ▼
+Return    Check MySQL
+result       │
+             ▼
+       Result available?
+             │
+          ┌─────┐
+         Yes    No
+          │     │
+          ▼     ▼
+       Return  Return
+       result  result
+               not available
+```
+
+### Data Storage Responsibilities
+| Component | Responsibility                   |
+| --------- | -------------------------------- |
+| MinIO     | Uploaded image objects           |
+| Redis     | Job state and result caching     |
+| RabbitMQ  | Message Queue                    |
+| MySQL     | Persistent prediction results    |
+| MLflow    | Model performance tracking       |
+
+### API Contracts
+nothing
+
+### Load Testing
+The system was load-tested using Locust with up to 1,000 concurrent users
+on an Apple M4 machine with 16 GB RAM.
+
+- /images endpoint: Consistent 30–33 RPS beyond 60 concurrent users
+- /results endpoint: 75 ms p95 and 140 ms p99 at 1000 users
+- Request failure rate: 0%
+- RabbitMQ unacknowledged messages increased with concurrency
+- CPU and memory utilization increased with increasing load
+
+### `/images` Endpoint
+
+| Concurrent Users | RPS | p95 (ms) | p99 (ms) | Failure Rate (%) |
+|---:|---:|---:|---:|---:|
+| 10 | 5 | 26 | 29 | 0 |
+| 20 | 10 | 24 | 28 | 0 |
+| 40 | 20 | 16 | 24 | 0 |
+| 60 | 30 | 14 | 23 | 0 |
+| 80 | 35 | 15 | 36 | 0 |
+| 100 | 32 | 15 | 35 | 0 |
+| 120 | 33 | 16 | 30 | 0 |
+| 150 | 31 | 19 | 33 | 0 |
+| 200 | 32 | 18 | 27 | 0 |
+| 300 | 31 | 21 | 28 | 0 |
+| 500 | 30 | 83 | 120 | 0 |
+| 1000 | 30 | 110 | 140 | 0 |
+
+
+
+
+
