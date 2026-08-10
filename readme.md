@@ -17,7 +17,7 @@ The Spring Boot orchestrator handles image submission and result polling, while 
 - Locust
 
 ### Request Flow
-#### Image submission
+##### Image submission
 ```text
    POST /images
         │
@@ -37,7 +37,7 @@ Publish inference request
         ▼
  Return job ID to client
 ```
-#### Result Polling
+##### Result Polling
 
 ```text
 GET /results/{jobId}
@@ -84,7 +84,7 @@ Test conditions:
 - **Run time:** 2 minutes, excluding ramp-up
 - **Machine:** Apple M4 Silicon, 10 CPU cores, 16 GB RAM
 
-#### `/images` Endpoint
+##### `/images` Endpoint
 
 | Concurrent Users | RPS | p95 (ms) | p99 (ms) | Failure Rate (%) |
 |---:|---:|---:|---:|---:|
@@ -101,7 +101,7 @@ Test conditions:
 | 500 | 30 | 83 | 120 | 0 |
 | 1000 | 30 | 110 | 140 | 0 |
 
-#### `/results` Endpoint
+##### `/results` Endpoint
 
 | Concurrent Users | RPS | p95 (ms) | p99 (ms) | Failure Rate (%) |
 |---:|---:|---:|---:|---:|
@@ -118,7 +118,7 @@ Test conditions:
 | 500 | 923 | 10 | 20 | 0 |
 | 1000 | 1873 | 75 | 140 | 0 |
 
-#### Java Spring Boot Orchestrator — Resource Utilization
+##### Java Spring Boot Orchestrator — Resource Utilization
 
 | Concurrent Users | CPU Usage (%) | RAM Usage (MB) |
 | ---------------: | ------------: | -------------: |
@@ -135,7 +135,7 @@ Test conditions:
 |              500 |            40 |            380 |
 |             1000 |            60 |            412 |
 
-#### Python Inference Microservice — Resource Utilization
+##### Python Inference Microservice — Resource Utilization
 
 | Concurrent Users | CPU Usage (%) | RAM Usage (MB) |
 | ---------------: | ------------: | -------------: |
@@ -154,7 +154,7 @@ Test conditions:
 
 **Note:** CPU usage is reported per core (100% ≈ one fully utilized CPU core). The test machine has 10 CPU cores, providing up to ~1000% aggregate CPU capacity.
 
-#### Testing Results
+##### Testing Results
 
 - /images endpoint: Consistent 30–33 RPS beyond 60 concurrent users
 - /results endpoint: 75 ms p95 and 140 ms p99 at 1000 users
