@@ -162,5 +162,12 @@ Test conditions:
 - RabbitMQ unacknowledged messages increased with concurrency
 - CPU and memory utilization increased with increasing load
 
+### Future Improvements
 
-
+- **Containerization & Distributed Deployment:** Dockerize the services and deploy them as independent containers.
+- **Independent Horizontal Scaling:** Scale the orchestrator API and inference service independently based on workload requirements.
+- **Concurrent Inference:** Support batch inference to process multiple requests simultaneously instead of processing them one at a time.
+- **Backpressure:** Implement backpressure mechanisms to prevent the inference pipeline and message queues from being overwhelmed under heavy load.
+- **Deployment Strategies:** Simulate **canary deployment** and **rolling deployment** strategies.
+- **Chaos Testing:** Introduce **Chaos Monkey testing** to evaluate system resilience and reliability under unexpected service failures.
+- **CI/CD Automation:** Automate build, integration testing, and deployment workflows using a CI/CD pipeline.
