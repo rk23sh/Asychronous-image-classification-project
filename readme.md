@@ -82,7 +82,7 @@ nothing
 Test conditions:
 - **Ramp-up:** 5 users/second
 - **Run time:** 2 minutes, excluding ramp-up
-- **Machine:** Apple M4 Silicon, 16 GB RAM
+- **Machine:** Apple M4 Silicon, 10 CPU cores, 16 GB RAM
 
 #### `/images` Endpoint
 
@@ -117,6 +117,22 @@ Test conditions:
 | 300 | 533 | 4 | 7 | 0 |
 | 500 | 923 | 10 | 20 | 0 |
 | 1000 | 1873 | 75 | 140 | 0 |
+
+#### Java Spring Boot Orchestrator — Resource Utilization
+| Concurrent Users | CPU Usage (%) | RAM Usage (MB) |
+| ---------------: | ------------: | -------------: |
+|               10 |           7.5 |            294 |
+|               20 |            10 |            315 |
+|               40 |          15.8 |            335 |
+|               60 |            21 |            370 |
+|               80 |            25 |            371 |
+|              100 |            26 |            371 |
+|              120 |            26 |            373 |
+|              150 |            28 |            374 |
+|              200 |            30 |            366 |
+|              300 |            33 |            370 |
+|              500 |            40 |            380 |
+|             1000 |            60 |            412 |
 
 The system was load-tested using Locust with up to 1,000 concurrent users
 on an Apple M4 machine with 16 GB RAM.
