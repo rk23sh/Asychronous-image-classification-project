@@ -101,6 +101,23 @@ Test conditions:
 | 500 | 30 | 83 | 120 | 0 |
 | 1000 | 30 | 110 | 140 | 0 |
 
+#### `/results` Endpoint
+
+| Concurrent Users | RPS | p95 (ms) | p99 (ms) | Failure Rate (%) |
+|---:|---:|---:|---:|---:|
+| 10 | 10 | 4 | 5 | 0 |
+| 20 | 20 | 3 | 4 | 0 |
+| 40 | 39 | 1 | 3 | 0 |
+| 60 | 59 | 1 | 3 | 0 |
+| 80 | 88 | 1 | 3 | 0 |
+| 100 | 133 | 1 | 3 | 0 |
+| 120 | 177 | 2 | 4 | 0 |
+| 150 | 235 | 2 | 5 | 0 |
+| 200 | 332 | 2 | 5 | 0 |
+| 300 | 533 | 4 | 7 | 0 |
+| 500 | 923 | 10 | 20 | 0 |
+| 1000 | 1873 | 75 | 140 | 0 |
+
 The system was load-tested using Locust with up to 1,000 concurrent users
 on an Apple M4 machine with 16 GB RAM.
 
