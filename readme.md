@@ -3,7 +3,7 @@
 An asynchronous image-classification backend that accepts uploaded images, processes them through a deep-learning model, and returns the classification result to the user. The system separates image submission from result retrieval, allowing users to submit images without waiting for inference to complete.
 
 ### Architecture
-<img width="1000" height="auto" alt="image" src="https://github.com/user-attachments/assets/8c2f64be-940e-4f3a-8c8c-75686fb4673f" />
+<!--<img width="1000" height="auto" alt="image" src="https://github.com/user-attachments/assets/8c2f64be-940e-4f3a-8c8c-75686fb4673f" />-->
 <img width="1000" height="auto" alt="image" src="https://github.com/user-attachments/assets/1fa746a8-efb6-426e-8b55-09ad5a4190ec" />
 
 
