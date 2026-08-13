@@ -3,7 +3,8 @@
 An asynchronous image-classification backend that accepts uploaded images, processes them through a deep-learning model, and returns the classification result to the user. The system separates image submission from result retrieval, allowing users to submit images without waiting for inference to complete.
 
 ### Architecture
-<img width="943" height="550" alt="image" src="https://github.com/user-attachments/assets/a8872e6e-3373-4a25-85a5-7ba7b2840d25" />
+<img width="739" height="428" alt="image" src="https://github.com/user-attachments/assets/8c2f64be-940e-4f3a-8c8c-75686fb4673f" />
+
 The Spring Boot orchestrator handles image submission and result polling, while the Python inference service processes classification jobs asynchronously. RabbitMQ decouples the two services, while Redis, MinIO, and MySQL handle job state, image storage, and persistent results, respectively.
 
 ### Technologies
