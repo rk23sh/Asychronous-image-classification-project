@@ -1,6 +1,6 @@
 # Asynchronous Image Classification Backend
 
-An asynchronous image-classification backend that accepts uploaded images, processes them through a deep-learning model, and returns the classification result to the user. The system separates image submission from result retrieval, allowing users to submit images without waiting for inference to complete.
+An asynchronous image-classification backend that accepts images as input, runs a Convolutional Neural Network (CNN) on them, and generates the classification results. The system separates image submission from result retrieval, allowing users to submit images independently without waiting for previous requests to complete.
 
 ### Architecture
 <!--<img width="1000" height="auto" alt="image" src="https://github.com/user-attachments/assets/8c2f64be-940e-4f3a-8c8c-75686fb4673f" />-->
