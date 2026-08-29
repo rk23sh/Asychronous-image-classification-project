@@ -166,7 +166,7 @@ Test conditions:
 
 - **Containerization & Distributed Deployment:** Dockerize the services and deploy them as independent containers.
 - **Independent Horizontal Scaling:** Scale the orchestrator API and inference service independently based on workload requirements.
-- **Concurrent Inference:** Support batch inference to process multiple requests simultaneously instead of processing them one at a time.
+- **Concurrent Inference:** Enable concurrent processing of multiple inference requests through batch processing instead of processing them sequentially.
 - **Backpressure:** Implement backpressure mechanisms to prevent the inference pipeline and message queues from being overwhelmed under heavy load.
 - **Deployment Strategies:** Simulate **canary deployment** and **rolling deployment** strategies.
 - **Chaos Testing:** Introduce **Chaos Monkey testing** to evaluate system resilience and reliability under unexpected service failures.
