@@ -162,7 +162,7 @@ Test conditions:
 - RabbitMQ unacknowledged messages increased with concurrency
 - CPU and memory utilization increased with increasing load
 
-### Future Improvements
+### Future Considerations
 
 - **Containerization & Distributed Deployment:** Dockerize the services and deploy them as independent containers.
 - **Independent Horizontal Scaling:** Scale the orchestrator API and inference service independently based on workload requirements.
